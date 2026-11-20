@@ -1,0 +1,46 @@
+%% Appendix 3
+%\thispagestyle{empty} % use this if pagenumber needs to be removed
+\section{Python code for generating temperature-resistance graph (measured vs reference)}\label{App:C}
+
+\begin{lstlisting}[language=Python]
+import pandas as pd
+import matplotlib.pyplot as plt
+
+
+meas = pd.DataFrame({
+    "No": [1, 2, 3, 4, 5, 6],
+    "T_meas_C": [85.8, 72.5, 61.5, 54.3, 49.6, 46.2],
+    "R_meas_ohm": [117.54, 115.46, 114.32, 111.40, 110.60, 110.20]
+})
+
+
+ref = pd.DataFrame({
+    "T_C": [-0.4, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 65, 70, 75, 80, 85, 90, 95, 100.1],
+    "R_ohm": [100.35, 102.40, 104.40, 106.37, 108.31, 110.24, 112.21, 114.14, 116.07, 118.00,
+              120.00, 121.90, 123.80, 127.70, 129.60, 131.50, 133.20, 135.20, 137.70, 139.20]
+}).sort_values("T_C").reset_index(drop=True)
+
+
+meas_sorted = meas.sort_values("T_meas_C").reset_index(drop=True)
+
+
+plt.figure(figsize=(7, 5))
+
+
+plt.plot(ref["T_C"], ref["R_ohm"], marker="o", linestyle="-", label="Reference value")
+
+
+plt.plot(meas_sorted["T_meas_C"], meas_sorted["R_meas_ohm"],
+         marker="o", linestyle="-", label="Measured value")
+
+
+plt.xlabel("Temperature, T (degC)")
+plt.ylabel("Resistance, R (ohm)")
+plt.title("Pt100: Resistance vs Temperature (Measured vs Reference)")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\clearpage % This command will start the next section from the new page

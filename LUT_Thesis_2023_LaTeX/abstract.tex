@@ -1,0 +1,32 @@
+%% This section adds abstract
+\phantomsection     % this command ensures the internal links will be correct
+\cftaddtitleline{toc}{section}{Abstract}{} 
+\section*{Abstract}
+\begin{spacing}{1.5}
+\university\\
+\school\\
+\degreeprogramme
+\end{spacing}
+
+% \myname
+
+% \textbf{\mytitle}\\
+% \mysubtitle
+
+% \begin{spacing}{1.5}
+% \thesistype\\
+% \thesisyear\\
+% \pageref{myLastPage} pages, \totalfigures~figures, \totaltables~tables and 4 appendices\\
+% Examiners: \examinerA~and \examinerB\\
+Keywords: psychrometer, Pt100, relative humidity, resistance-temperature measurement
+% \end{spacing}
+
+\vspace{1em}
+\begin{spacing}{1.0}
+This report investigates two common thermal measurements using the WL 202 training unit: air humidity estimation with a psychrometer and temperature sensing with a Pt100 resistance temperature detector (RTD).
+
+In the first part of the laboratory experiment, indoor air humidity was determined from three dry-bulb and wet-bulb temperature readings, which were taken at 5-minute intervals. Relative humidity (RH) and absolute humidity (g/kg dry air) were obtained using a Mollier chart. While the first reading showed unusual behaviour $T_\mathrm{wb}=T_\mathrm{db}$, the later readings showed physically consistent behaviour $T_\mathrm{wb}<T_\mathrm{db}$. The absolute and relative humidity decreased as the dry-wet temperature difference increased. The first reading produced an RH of 100\%, which is likely an overestimate.
+
+In the second part, resistance was measured during a cooling process and compared with reference Pt100 values. The resistance-temperature graph confirmed the expected trend that resistance increases with temperature, but the measured curve lay consistently below the reference curve across the full range. Using linear interpolation to obtain expected resistances at the measured temperatures, the percentage error was found to be approximately 7--12\%. The largest deviation was found at the highest measured temperature.
+\end{spacing}
+\clearpage % This command will start the next section from the new page

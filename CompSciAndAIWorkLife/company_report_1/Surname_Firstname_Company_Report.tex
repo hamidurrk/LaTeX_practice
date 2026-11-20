@@ -1,0 +1,78 @@
+\documentclass[times, a4paper, 12pt, onecolumn, oneside]{article}
+
+\usepackage[a4paper,left=2.0cm,right=2.0cm,bottom=1.0cm,top=2.0cm,includefoot,includehead]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{xurl}
+
+\usepackage{fancyhdr}
+\pagestyle{fancyplain}
+\date{}
+\lhead{{\em Khan (LUT) }}
+\chead{Nokia}
+\rhead{\today}
+
+\usepackage{natbib}
+\bibliographystyle{apalike}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{0pt}
+\renewcommand{\bibpreamble}{\small All online sources were accessed on 19 November 2026.\par}
+\setlength{\headheight}{14.5pt}
+\defcitealias{NokiaKorpi}{Nokia, n.d.a}
+\defcitealias{NokiaStudents}{Nokia, n.d.b}
+
+
+\title{Nokia Finland: Applications of Computational Science and Artificial Intelligence}
+\author{Hamidur Khan}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report is about how Nokia applies computational science and AI. It reviews four applications at different stages of maturity: agentic network automation, ray-traced radio digital twins, GPU-based AI-RAN with NVIDIA, and Bell Labs research on machine-learned 6G receivers. The discussion reviews trainee and thesis routes in Finland and the skills they need. Nokia's operational AI addresses clear cost problems. Its GPU-based radio strategies are not proven commercially.
+\end{abstract}
+
+
+\section{Company Background}
+
+Nokia Corporation is a Finnish network infrastructure company headquartered in Espoo. There were about 78,000 employees in 2025 and net sales of EUR 19.9 billion \citep{NokiaAR2025,NokiaQ42025}. Nokia left the phone market in 2014 and rebuilt itself around networks. It acquired Alcatel-Lucent and Bell Labs in 2016. Now they sell radio, IP, optical and core network products and patent licences to operators and enterprises. Now in 2026 there are two main segments: Network Infrastructure and Mobile Infrastructure. Their strategy treats AI as a long-term shift in what networks are for \citep{NokiaQ42025}. The Oulu campus now employs around 3,000 people and covers radio R\&D, manufacturing and testing \citep{NokiaOulu2025}.
+
+
+\section{Computational Science and AI Applications}
+
+Nokia's most mature AI work is in network operations; AI inside the radio itself is still in trials and research.
+
+\noindent\textbf{Autonomous operations (commercial).} Networks produce more alarms and counters than engineers can read. So Nokia deals this with software agents that reason over network data and act within set policies. In June 2026 it released an Autonomous Networks Agent Library with pre-built agents for anomaly reasoning, root-cause triage and zero-day attack detection which uses AI-based rApps to detect radio anomalies and manage network slicing \citep{NokiaDTW2026}. Nokia claims 60 to 80\% productivity gains, though not from a named customer.
+
+\noindent\textbf{Digital twins and simulation (recently launched).} 6G's higher frequency bands make radio propagation hard to predict with statistical averages. The Nokia RAN Digital Twin uses ray tracing over 3D maps and material data to compute how beams reflect off glass or concrete \citep{NokiaTwin2026}. This reduces costly field trials and yields AI training data. It's running on NVIDIA hardware. 
+
+\noindent\textbf{AI-RAN (field trials).} Nokia is moving its anyRAN baseband software onto NVIDIA GPUs, backed by a USD 1 billion NVIDIA equity investment announced in October 2025 \citep{NVIDIA2025}. One platform would run both radio processing and AI inference. In October 2026 T-Mobile completed the first AI-RAN call on a live network. BT, Deutsche Telekom, Elisa and Orange are still running trials \citep{NVIDIA2026}.
+
+\noindent\textbf{Bell Labs research (pre-standard).} Bell Labs researchers have proposed an AI-native air interface, in which parts of the transmitter and receiver are trained neural networks rather than hand-designed algorithms. The link adapts to its hardware and radio environment \citep{Hoydis2020}. A practical step is an ML receiver built with Rohde \& Schwarz that learns to compensate for signal distortion. Tests showed 10 to 25\% longer uplink range, which could let 6G reuse existing 5G sites instead of denser networks \citep{NokiaRS2025}.
+
+
+\section{Career Opportunities}
+
+Nokia's Finnish trainee programme is the clearest entry point for students like me. The company takes around 500 trainees a year which usually open in January \citepalias{NokiaStudents}.
+
+Master's theses are a second route. Aalto University calls Nokia a strategic thesis partner whose topics come from product development needs. One student replaced a 5G base-station signal processing algorithm with neural networks and then joined Nokia; many such graduates are hired by their thesis company \citep{Puolakka2020}. At Bell Labs in Espoo, Senior Specialist Dani Korpi, who holds a D.Sc., researches machine learning for the physical layer of 5G and 6G radio \citepalias{NokiaKorpi}.
+
+Nokia's technical work shows the skills needed: machine learning combined with signal processing, GPU and CUDA programming for AI-RAN \citep{NVIDIA2026}, and numerical simulation for digital twins \citep{NokiaTwin2026}. A usual path runs from trainee to thesis worker and junior engineer, then specialist or senior engineer. Also research roles like Korpi's can follow a doctorate.
+
+\section{Industry Insights}
+
+Nokia is betting that rising complexity will force networks to become autonomous and AI-capable, but the riskiest part is unproven. Its strengths are real: Bell Labs research, a large installed base and operator data give Nokia realistic testing environments that pure software firms lack, and policy-limited agents suit operators needing controlled, explainable automation.
+
+The weakness is AI-RAN. Nokia has stopped developing custom silicon with Marvell to focus on NVIDIA GPUs, tying future radio products to NVIDIA's CUDA platform. Operators question GPU cost and power use, and former Nokia CTO Marcus Weldon suggested gains nearer 20 to 30\% than the doubling of spectral efficiency Nokia targets for 2028. No operator had published trial results by October 2026 \citep{Morris2026}.
+
+In June 2026 Business Finland awarded Nokia EUR 40 million for AI-driven 6G and defence projects within a planned investment of over EUR 100 million \citep{NokiaBF2026}, while customer trials and much Bell Labs research happen abroad.
+
+Researching Nokia showed me that telecom AI is constrained engineering: compact models, strict latency and heavy use of simulation. I need C++, GPU programming and signal processing alongside Python and machine learning. The digital twin and ML receiver work matches my interest in simulation, so a Nokia thesis on ML for radio is a realistic first goal.
+
+\bibliography{references}
+
+\end{document}

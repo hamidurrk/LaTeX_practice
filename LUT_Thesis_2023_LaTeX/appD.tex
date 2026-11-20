@@ -1,0 +1,70 @@
+%% Appendix 4
+\section{Python code for generating error graph}\label{App:D}
+
+\begin{lstlisting}[language=Python]
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+meas = pd.DataFrame({
+	"No": [1, 2, 3, 4, 5, 6],
+	"T_meas_C": [85.8, 72.5, 61.5, 54.3, 49.6, 46.2],
+	"R_meas_ohm": [117.54, 115.46, 114.32, 111.40, 110.60, 110.20]
+})
+
+
+ref = pd.DataFrame({
+	"T_C": [-0.4, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 65, 70, 75, 80, 85, 90, 95, 100.1],
+	"R_ohm": [100.35, 102.40, 104.40, 106.37, 108.31, 110.24, 112.21, 114.14, 116.07, 118.00,
+			  120.00, 121.90, 123.80, 127.70, 129.60, 131.50, 133.20, 135.20, 137.70, 139.20]
+}).sort_values("T_C").reset_index(drop=True)
+
+
+def interp_linear(x, x0, y0, x1, y1):
+	return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+
+
+def expected_resistance_linear(T):
+	Ts = ref["T_C"].to_numpy()
+	Rs = ref["R_ohm"].to_numpy()
+
+
+	if T <= Ts[0]:
+		return interp_linear(T, Ts[0], Rs[0], Ts[1], Rs[1])
+	if T >= Ts[-1]:
+		return interp_linear(T, Ts[-2], Rs[-2], Ts[-1], Rs[-1])
+
+
+	i = np.searchsorted(Ts, T)
+	if Ts[i] == T:
+		return Rs[i]
+	return interp_linear(T, Ts[i - 1], Rs[i - 1], Ts[i], Rs[i])
+
+
+meas["R_expected_ohm"] = meas["T_meas_C"].apply(expected_resistance_linear)
+
+
+meas["Error_%"] = 100 * (meas["R_expected_ohm"] - meas["R_meas_ohm"]) / meas["R_expected_ohm"]
+
+
+meas_sorted = meas.sort_values("T_meas_C").reset_index(drop=True)
+
+
+plt.figure(figsize=(7, 5))
+
+
+plt.plot(meas_sorted["T_meas_C"], meas_sorted["Error_%"], marker="o", linestyle="-")
+
+
+plt.xlabel("Temperature, T (degC)")
+plt.ylabel("Error (%)")
+plt.title("Pt100: Error vs Temperature\nError = (Expected - Measured) / Expected x 100%")
+plt.grid(True, alpha=0.3)
+
+
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\clearpage % This command will start the next section from the new page

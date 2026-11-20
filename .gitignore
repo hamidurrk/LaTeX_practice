@@ -1,10 +1,18 @@
-.history
-*.aux
-*.log
-*.out
-*.toc
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.bbl
-*.blg
+# Ignore everything...
+*
+
+# ...but keep directories traversable
+!*/
+
+# ...except these
+!.gitignore
+!*.tex
+!*.bib
+!*.pdf
+!*.m
+!*.png
+!*.jpg
+!*.jpeg
+!*.svg
+!*.eps
+!*.zip

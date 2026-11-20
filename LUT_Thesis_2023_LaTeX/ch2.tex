@@ -1,0 +1,87 @@
+%% This section adds chapter 2
+\section{Measurement Devices}
+The WL 202 is the primary equipment used in this laboratory work. It is a compact trainer developed by G.U.N.T. Hamburg that provides a platform to teach temperature measuring principles. The WL 202 consists of a number of temperature-sensing instruments as well as a number of auxiliary measuring devices, all mounted on one panel where the various measurement principles can be compared directly under the same conditions. The complete arrangement of all experimental apparatus that were utilized during this session is illustrated in Figure \ref{fig:wl202_full}. All photographs shown in the above figure were taken by the authors of this technical report during the actual measurement activities.
+
+\begin{figure}[!ht]
+	\centering
+	\pdftooltip{\includegraphics[width=.3\textwidth]{figs/1.jpeg}}{Complete WL 202 - Fundamentals of Temperature Measurement training unit with all sensors, displays, and multimeter.}
+    \caption{Complete WL 202 - Fundamentals of Temperature Measurement training unit with all sensors, displays, and multimeter.}
+	\label{fig:wl202_full}
+\end{figure}
+
+WL 202 Temperature Measurement Unit: The WL202 training apparatus has been developed for teaching about temperature measurement/recording via different types of sensors. Examples of these types of meters include analog thermometers, digital indicators showing temperature, connectors for each sensor, and measurement interfaces for the sensors being used. With the WL 202, an individual may see and compare all different types of temperature measuring devices available to demonstrate thermal motion in a controlled laboratory.
+
+Psychrometer: The psychrometer (central part of the WL 202 board) consists of two liquid-in-glass thermometers mounted side-by-side: a dry-bulb thermometer and a wet-bulb thermometer. The wet-bulb thermometer is fitted with a cotton wick that dips into a small water reservoir, enabling evaporative cooling. Both thermometers are clearly visible in Figure \ref{fig:psychrometer}. This setup was used for relative-humidity determination.
+
+\begin{figure}[!ht]
+	\centering
+	\pdftooltip{\includegraphics[width=.25\textwidth]{figs/2.jpeg}}{Complete WL 202 - Fundamentals of Temperature Measurement training unit with all sensors, displays, and multimeter.}
+    \caption{Psychrometer mounted on the WL 202 board (dry-bulb thermometer and wet-bulb thermometer).}
+	\label{fig:psychrometer}
+\end{figure}
+
+Water evaporating from the wet wick cools the thermometer by a temperature lower than that of the dry-bulb thermometer as a result of evaporative cooling of the wick. The difference between the two thermometer readings is used to calculate the relative and absolute humidity of the air by using the Mollier chart for moist air.   \citep{WMO2008,Shah2025_2026}.
+
+Pt100 Resistance Temperature Sensor: The Pt100 sensor operates as a platinum resistance thermometer, measuring the increase in electrical resistance as a result of an increase in temperature. The Pt100 has a resistance of $100\,\Omega$ at $0\,^{\circ}\mathrm{C}$, and its resistance will increase almost linearly with the increase of the temperature \citep{IEC60751_2022}. 
+
+\begin{figure}[!ht]
+	\centering
+	\pdftooltip{\includegraphics[width=.24\textwidth]{figs/3.jpeg}}{Complete WL 202 - Fundamentals of Temperature Measurement training unit with all sensors, displays, and multimeter.}
+    \caption{Digital multimeter connected to the second Pt100 sensor for resistance measurement.}
+	\label{fig:multimeter_pt100}
+\end{figure}
+
+The experiment used two Pt100 sensors. The first sensor was connected to the digital display of the WL 202 unit to measure the temperature, while the second sensor was connected to a multimeter to record its corresponding electrical resistance. \citep{Shah2025_2026}
+
+
+% The Pt100 characterisation involves utilising two platinum PT100 temperature sensors (or resistance temperature detectors, RTDs). One Pt100 is connected directly to the digital temperature display module located on the upper left of the WL 202 board and displays the temperature in $^{\circ}\mathrm{C}$. The second Pt100 is connected via the provided connector cable to a digital multimeter, which is the blue device illustrated in Figure \ref{fig:multimeter_pt100} \citep{Shah2025_2026}.
+
+Digital Multimeter: The resistance of the Pt100 sensor was measured using a digital multimeter. The multimeter was set to measure resistance ($\Omega$) and probes were connected to the Pt100 adapter cable, and so resistance value could be taken while the sensor is submerged in water.
+
+Heating Up and Cooling Off: An insulated container filled with hot water provided a stable environment to measure the Pt100 sensor. Initially water was near boiling temperature and gradually cooled and the temperature of the water was read from the Pt100 display along with the resistance value from the multimeter at intervals of $\sim 5\,^{\circ}\mathrm{C}$. Using this method, it can be observed how the Pt100 sensor's resistance varies with temperature. \citep{Shah2025_2026}
+
+\begin{figure}[!ht]
+	\centering
+	\pdftooltip{\includegraphics[width=.3\textwidth]{figs/4.jpeg}}{Complete WL 202 - Fundamentals of Temperature Measurement training unit with all sensors, displays, and multimeter.}
+    \caption{Pt100 digital display module and metal cylinder used for the cooling process.}
+	\label{fig:heater_setup}
+\end{figure}
+
+% The hot plate heater was placed on top of the hot plate base. It was used for the cooling from the hot plate to the surface. This formed the measurement system shown in Figure \ref{fig:heater_setup}. The insulated storage tank stored the hot water during cooling. It was connected to the WL 202 using leads, connections, and main connection through safety sockets \citep{Shah2025_2026}.
+
+\clearpage
+
+\section{Methodology}
+This work has been conducted in two parts. First, indoor air humidity has been estimated using wet-bulb and dry-bulb readings. Second, we characterised a Pt100 sensor by measuring how its electrical resistance changes with temperature while a water bath cooled down.
+
+\subsection{Humidity measurement (dry-bulb and wet-bulb)}
+To prepare the wet-bulb thermometer, we filled the small container with clean water. We dipped the cotton wick in the water and ensured that it stayed in contact with the water. This is very important that the cotton wick remains fully wet because the wet-bulb only works correctly when evaporation from the wick can happen continuously.
+
+After the setup, we recorded the dry-bulb and wet-bulb temperatures at the same moment. We then repeated the paired readings two more times, with a five minute interval between each measurement. We took multiple measurements to ensure that the values were stable.
+
+In the post processing stage, each $(T_\mathrm{db}, T_\mathrm{wb})$ pair was plotted on the Mollier chart. From the chart we read the corresponding relative humidity (RH) and absolute humidity. Absolute humidity is reported as the humidity ratio in g/kg dry air. These were reported separately for each of the three measurements.
+
+\subsection{Pt100 resistance-temperature measurements}
+For the Pt100 test, we created a hot water bath and placed the sensors in the water at a similar immersion depth. We carefully avoided touching the container walls or bottom, because the temperatures of walls are different from the water, which can result in errors in temperature.
+
+The water was stirred continuously throughout the experiment. The purpose of stirring was to keep the bath temperature as uniform as possible, so that the temperature reading and the resistance measurement represent the same water condition.
+
+We started from the highest temperature point and then followed the natural cooling process. Instead of measuring at fixed time intervals, we measured at roughly constant temperature steps. Each time the displayed temperature dropped by about $5\,^{\circ}\mathrm{C}$, we recorded two values: the temperature from the display and the resistance from the multimeter. During the first two measurements, the temperature drops were more than $5\,^{\circ}\mathrm{C}$, but as the temperature dropped, the interval became closer to $5\,^{\circ}\mathrm{C}$. A total of six readings were taken.\newline
+
+After collecting the data, we plotted resistance $R$ versus temperature $T$ and compared the measured curve with the reference Pt100 values from the provided table. Because our measured temperatures did not exactly match the table temperatures, we used linear interpolation between the two nearest table entries. The formula in use is
+\begin{equation}
+R(T) = R_k + (T-T_k)\frac{R_{k+1}-R_k}{T_{k+1}-T_k}, \quad T_k \leq T \leq T_{k+1}.
+\end{equation}
+Here, $(T_k, R_k)$ and $(T_{k+1}, R_{k+1})$ are two table points that brackets the measured temperature, $T$. $R(T)$%
+\nomenclature[AR(T)]{$R(T)$}{Interpolated reference resistance at temperature $T$ \nomunit{$\Omega$}}%
+\nomenclature[Ck]{$k$, $k{+}1$}{Indices of reference table entries bracketing the measured temperature}%
+ is the interpolated value of resistance at temperature $T$ \citep{Moler_nodate}.
+
+Finally, the percentage error was calculated for every point using the difference between the expected resistance and the measured resistance. The formula in use is
+\begin{equation}
+\mathrm{Error} = \frac{\text{expected resistance} - \text{measured resistance}}{\text{expected resistance}}\times100\%.
+\end{equation}
+
+The error values were then plotted against temperature to see whether the deviation was random or systematic across the measurement range. Data processing and plotting were carried out in Python (NumPy, Pandas, Matplotlib).
+
+\clearpage  % This command will start the next section from the new page

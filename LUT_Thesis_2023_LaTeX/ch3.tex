@@ -1,0 +1,92 @@
+%% This section adds chapter 3
+\section{Results}
+
+\subsection{Measurements of relative humidity}
+The wet-bulb and dry-bulb temperature are measured at the laboratory. The absolute humidity and relative humidity (RH) are found from the Mollier chart (Appendix \ref{App:A}).
+
+\begin{table}[!ht]
+	\centering
+	\caption{Humidity results}
+	\pdftooltip{\begin{tabular}{c c c c c c}
+		\hline
+		 & Wet-bulb & Dry-bulb & & Absolute & \\
+		reading & temperature, & temperature, & $\Delta T=$ & humidity & RH \\
+		 & $T_\mathrm{wb}$ [$^{\circ}\mathrm{C}$] & $T_\mathrm{db}$ [$^{\circ}\mathrm{C}$] & $T_\mathrm{db}-T_\mathrm{wb}$ & [g/kg] & (\%) \\
+		\hline
+		1 & 22.5 & 22.5 & 0.0 & 17.2 & 100 \\
+		2 & 18.0 & 22.0 & 4.0 & 11.2 & 70 \\
+		3 & 16.0 & 21.5 & 5.5 & 9.0 & 58 \\
+		\hline
+	\end{tabular}}{Table of three psychrometer readings with wet-bulb and dry-bulb temperatures and derived humidity values.}
+	\label{tab:humidity_results}
+\end{table}%
+\nomenclature[BD]{$\Delta T$}{Temperature difference, $T_\mathrm{db}-T_\mathrm{wb}$ \nomunit{$^\circ\mathrm{C}$}}%
+
+\subsection{Pt100 sensor characterization}
+The temperature and resistance are measured at the laboratory. The expected resistance is calculated from the relation between temperature and resistance of the Pt100 sensor given in the measurements instruction, using linear interpolation. For calculating expected resistance and error percentage, Python has been used (Appendix \ref{App:B}).
+
+\begin{table}[!ht]
+	\centering
+	\caption{Pt100 results}
+	\pdftooltip{\begin{tabular}{c c c c c}
+		\hline
+		reading & Temperature [$^{\circ}\mathrm{C}$] & Resistance [$\Omega$] & Expected resistance [$\Omega$] & Error (\%) \\
+		\hline
+		1 & 85.8 & 117.54 & 133.52  & 11.97 \\
+		2 & 72.5 & 115.46 & 128.65  & 10.25 \\
+		3 & 61.5 & 114.32 & 123.135 & 7.16 \\
+		4 & 54.3 & 111.40 & 121.634 & 8.41 \\
+		5 & 49.6 & 110.60 & 119.84  & 7.71 \\
+		6 & 46.2 & 110.20 & 118.48  & 6.99 \\
+		\hline
+	\end{tabular}}{Table of six Pt100 measurement points with measured and expected resistance and calculated percentage error.}
+	\label{tab:pt100_results}
+\end{table}
+
+Figure \ref{fig:rt_graph} shows the relation between measured resistance and reference resistance in accordance with temperature (Appendix \ref{App:C}).
+
+\begin{figure}[!ht]
+	\centering
+	\pdftooltip{\includegraphics[width=.8\textwidth]{figs/Figure_1.png}}{Complete WL 202 - Fundamentals of Temperature Measurement training unit with all sensors, displays, and multimeter.}
+    \caption{Measured vs reference resistance against temperature.}
+	\label{fig:rt_graph}
+\end{figure}
+
+\pagebreak
+
+Figure \ref{fig:error_graph} shows the error percentages as the temperature rises (Appendix \ref{App:D}).
+
+\begin{figure}[!ht]
+	\centering
+	\pdftooltip{\includegraphics[width=.8\textwidth]{figs/Figure_2.png}}{Complete WL 202 - Fundamentals of Temperature Measurement training unit with all sensors, displays, and multimeter.}
+    \caption{Pt100 error vs temperature graph.}
+	\label{fig:error_graph}
+\end{figure}
+
+% \clearpage
+
+\section{Discussion}
+
+\subsection{Relative humidity results (wet-bulb vs dry-bulb)}
+The wet-bulb temperature is seen mostly to be lower than the dry-bulb temperature. The key reason is that the wet bulb is covered with a wet wick, from which water evaporates into the surrounding air. Since evaporation requires latent heat, the heat is taken from the thermometer bulb and the nearby air. Thus it cools the wet bulb and makes its temperature drop below the dry-bulb temperature. The drier the air is, the more evaporation happens and the larger the difference between dry-bulb and wet-bulb temperatures becomes. When the air is close to saturation, evaporation becomes weak, and so the wet-bulb temperature becomes close to the dry-bulb temperature.
+
+During the three readings, $T_\mathrm{db}$ represents the room air temperature at the measurement location. Since small changes can occur over time due to ventilation, doors opening, or normal room fluctuations, the dry-bulb temperature decreased slightly ($0.5\,^{\circ}\mathrm{C}$) over the 5 minute span throughout the readings. The wet-bulb temperature depends on both the air temperature and the evaporation rate from the wick. So, $T_\mathrm{wb}$ decreased between the readings. The difference $\Delta T$ is the important indicator, where a larger difference means stronger evaporation and therefore lower relative humidity.
+
+In the first reading, the wet-bulb and dry-bulb temperatures are equal, which is $22.5\,^{\circ}\mathrm{C}$. Therefore, they correspond to approximately 100\% relative humidity. But indoors the relative humidity actually being 100\% is unlikely. The reason behind this could be that the first measurement was taken right after wetting the wick. There was limited airflow in the laboratory as well. Therefore, the wet bulb did not yet reach steady evaporation. As a result, the wet-bulb temperature was close to the temperature of dry-bulb, which caused the over-estimated RH of 100\%. The second and third readings show more realistic behavior, where the wet-bulb temperature is lower than the dry-bulb. In accordance with the temperature, the RH decreases from about 70\% to 58\%, which matches the increasing dry--wet temperature difference.
+
+\pagebreak
+
+\subsection{Pt100 sensor characterization (temperature vs resistance)}
+The temperature-resistance graph shows that the reference resistance increases almost linearly with temperature, which is the normal behavior of a Pt100 sensor. On the other hand, the measured resistance values also increase with temperature, which demonstrates that it follows the correct trend. However, from Figure \ref{fig:rt_graph}, it is clearly seen that the measured curve is consistently below the reference curve across the full range. For the same temperature points, the measured resistances were lower compared to the expected resistance.
+
+This consistent difference suggests a systematic error rather than random noise. Based on the table, the error ranges from about 7\% to 12\%. The errors are larger at higher temperatures, and it has the highest percentage at the highest temperature of $85.8\,^{\circ}\mathrm{C}$. Since the highest temperatures were measured at the beginning, the cooling rates at these points are highest. So small delays between recording the displayed temperature and measuring resistance can cause errors like reading resistance at a wrong temperature. Also, sensor response time and early stabilization can affect the earliest readings more. As the temperature decreased gradually, the error rates decreased as well, in most cases. Miscalibration or configuration issues of the device could be another reason for the systematic error.
+
+Overall, the graph confirms the correct R-T relationship in Pt100. Due to systematic errors, the measured resistances are lower than the expected ones against each temperature.
+
+% \clearpage  % This command will start the next section from the new page
+
+% \section{Conclusions}
+% From the psychrometer measurements, the first reading produced $T_\mathrm{db}=T_\mathrm{wb}=22.5\,^{\circ}\mathrm{C}$, which corresponded to approximately 100\% RH on the Mollier chart. Since the first measurement was taken immediately after wetting the wick and the lab airflow was limited, the wet bulb might not have reached steady evaporative cooling yet. This made RH look artificially high. However, the later readings produced more typical values of 70\% and 58\% RH, with absolute humidity values of 11.2 g/kg and 9 g/kg, respectively. The wet-bulb temperature stayed below the dry-bulb temperature and the estimated relative humidity decreased. The overall trend was consistent with psychrometric theory: as the dry-wet bulb temperature difference increased, the estimated relative humidity decreased.
+
+% For the Pt100 characterisation, the measured resistance increased with temperature, so the sensor followed the correct overall trend. However, the measured resistance curve stayed consistently below the reference curve across the whole range. Using interpolated reference values, the error was roughly 7\% to 12\%, with the largest deviation at the highest measured temperature at $85.8\,^{\circ}\mathrm{C}$. Because the deviation is consistent rather than scattered, it reflects that the error is systematic.
+
