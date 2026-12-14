@@ -1,0 +1,80 @@
+\documentclass[times, a4paper, 12pt, onecolumn, oneside]{article}
+
+\usepackage[a4paper,left=2.0cm,right=2.0cm,bottom=1.0cm,top=2.0cm,includefoot,includehead]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{xurl}
+
+\usepackage{fancyhdr}
+\pagestyle{fancyplain}
+\date{}
+\lhead{{\em Khan (LUT) }}
+\chead{AMD Silo AI}
+\rhead{\today}
+
+\usepackage{natbib}
+\bibliographystyle{apalike}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{0pt}
+\renewcommand{\bibpreamble}{\small All online sources were accessed on 30 November 2026. Job adverts were open on that date.\par}
+\setlength{\headheight}{14.5pt}
+\defcitealias{AMDCR}{AMD, n.d.a}
+\defcitealias{AMDC2I}{AMD, n.d.b}
+\defcitealias{AMDRoadmap}{AMD, n.d.c}
+\defcitealias{AMDStudents}{AMD, n.d.d}
+
+
+\title{AMD Silo AI (Finland): Applications of Computational Science and Artificial Intelligence}
+\author{Hamidur Khan}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+AMD Silo AI is an AI research lab, which is  based in Helsinki. The company is owned by the American chip manufacturer AMD. This report explains the uses of computational science and artificial intelligence in the company. It also discusses the followings: language model training on the LUMI supercomputer, GPU performance optimization and the use of AI in scientific simulations. The report also discusses the current career opportunities in Helsinki. The connection between the company’s AI model development and hardware performance is the strongest feature. However, the GPU software of AMD has competition from NVIDIA's CUDA platform.
+\end{abstract}
+
+
+\section{Company Background}
+
+AMD stands for Advanced Micro Devices. AMD Silo AI is the Finnish AI division of the company. The company is an American semiconductor company whose headquarter is in Santa Clara, California. AMD develops CPUs, GPUs, AI accelerators and adaptive chips. The company had 31359 employees \citepalias{AMDCR} by the end of 2025. Its annual revenue reached USD 34.6 billion in that year. It earned a record amount of 16.6 billion coming from its Data Center segment. (\citealp{AMDResults2026})
+
+In August 2024, AMD acquired Silo AI for USD 665 million. As per AMD, it was the largest private AI lab in Europe \citep{AMDSilo2024}. The team consisted of more than 300 AI scientists, among whom, 125 had PhDs \citep{BF2025}. Silo AI develops its models using AMD hardware, and especially LUMI. It is a EuroHPC supercomputer, which is located in Kajaani, Finland. The work from the Finnish team also helps AMD assess the performance. It also helps with assessing the competitiveness of its hardware in real world.
+
+
+\section{Computational Science and AI Applications}
+
+Computational performance is an important part in AMD Silo AI. The company develops effective AI models and works on improving the efficiency of the hardware that is used to run them.
+
+\noindent\textbf{Finnish language models on LUMI (released, open source):} Training a large language model from scratch requires considerable computational resources. The work can be expensive as well. Silo AI and the TurkuNLP research group worked on this problem through continuous pretraining. They use existing Llama 3.1 models with 8 and 70 billion parameters, and then they train them further on Finnish and English text using LUMI \citep{AMDPoro2026}. In August 2026, they released Poro 2 8B Long, which increased the context window from 8192 to 131072 tokens \citep{AMDPoro2026}. This approach could also reduce the cost of developing LLMs for other languages with limited training data.
+
+\noindent\textbf{GPU performance engineering (commercial):} The performance of an AI model depends on how efficiently its calculations are done in the GPU. The model performance has to be analysed. If there are any computational bottlenecks, that needs to be identified. And based on these, an optimized GPU kernel has to be made. These are small programs that are responsible for mathematical operations like matrix multiplication \citep{AMDJobGPU}.  SiloGen is Silo AI's model development platform, and it has also become part of the open-source AMD Enterprise AI Suite \citep{Sarlin2025}.
+
+\noindent\textbf{AI for scientific simulation and Compute to Impact (funded research).} Complex simulations in chemistry, materials science and earth science can take many days even on supercomputers. Silo AI aims to reduce this computational cost. It uses surrogate models to do that. These neural networks learn from existing simulation results and based on that, they approximate the results of conventional simulations in much less time. The company also aims to reduce the energy consumption of AI computing by 50\% \citepalias{AMDRoadmap}.
+
+This research is part of Compute to Impact, which is a five year programme that received EUR 15 million funding. The programme has dedicated access to LUMI's computational resources. It also involves several research partners like Aalto University, the University of Helsinki, VTT and CSC (\citealp{BF2025}; \citetalias{AMDC2I}). LUMI Center of Excellence also works on adapting scientific softwares to run efficiently on AMD GPUs \citep{AMDJobHPC}.
+
+
+\section{Career Opportunities}
+
+As of today (November 30 2026), AMD had three open technical positions in Helsinki. All three are involved in improving the performance of AI applications. The GPU Software Performance Engineer position requires optimising GPU kernels for AI applications. It requires a bachelors or masters degree, along with knowledge of C++, HIP, CUDA or Triton and PyTorch considered useful \citep{AMDJobGPU}. The Lead HPC \& AI Performance Engineer position at the LUMI Center of Excellence requires adapting scientific software to AMD GPUs. The role is suitable for computational scientists or physicists, who have experience in Fortran or C/C++. It also requires parallel computing tools such as MPI, HIP or OpenMP \citep{AMDJobHPC}. The Senior Agentic Systems \& Applications Engineer develops AI agents for GPU-based applications. The position requires a master's degree or PhD, strong Python programming skills and experience in deploying large language models \citep{AMDJobAgentic}.
+
+Even though all three positions require professional experience, the GPU software engineering role seems to be the most suitable to graduates. AMD also offers paid internships, which are advertised separately.
+
+
+\section{Industry Insights}
+
+The success of AMD Silo AI depends on its ability to develop a platform that is both efficient and attractive for developers. The growing demand for AI computing creates opportunities for the company. AMD's Data Center revenue increased by 32\% in 2025 \citep{AMDResults2026}. Silo AI's CEO expects computational demand to continue growing in 2026. Increasing interest in digital sovereignty and silicon diversity is also expected. These show the need to reduce dependence on a single chip supplier \citep{Sarlin2025}.
+
+However, software remains a major challenge. NVIDIA's CUDA platform has been widely used by AI developers for years. According to The Register, AMD has become more competitive in terms of hardware performance. But NVIDIA still has an advantage in its software ecosystem. The publication also suggests that AMD's reported performance improvements (for its ROCm software) should be interpreted carefully \citep{Mann2025}. AMD recognises NVIDIA in the GPU market as a business risk \citep{AMDSilo2024}.
+
+As Silo AI is now part of an American company, its strategic decisions are influenced by the headquarters in California. However, its presence in Finland creates employment opportunities and attracts research funding. It also strengthens cooperation between universities, research institutions and industry.
+
+\nocite{AMDStudents}
+\bibliography{references}
+
+\end{document}
