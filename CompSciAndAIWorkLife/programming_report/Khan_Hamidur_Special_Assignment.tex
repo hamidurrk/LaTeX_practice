@@ -1,0 +1,113 @@
+\documentclass[times, a4paper, 12pt, onecolumn, oneside]{article}
+
+\usepackage[a4paper,left=2.0cm,right=2.0cm,bottom=1.0cm,top=2.0cm,includefoot,includehead]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+
+\usepackage{fancyhdr}
+\pagestyle{fancyplain}
+\date{}
+\lhead{{\em Khan  (LUT) }}
+\chead{Climate and Romantic Love}
+\rhead{\today}
+
+\usepackage{natbib}
+\bibliographystyle{apalike}
+% \setlength{\bibsep}{0pt}
+\setlength{\intextsep}{6pt}
+\setlength{\textfloatsep}{6pt}
+
+
+\title{Does Climate Shape Romantic Love?}
+\author{Hamidur Khan}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In this project, we are aiming to analyze whether the temperature of a country has any role in predeicting the nature of its people's romantic relationships. Survey data from 79 countries were combined with temperature data in city level (from Kaggle). The results indicate that people in warmer countries described love with more emphasis on passion ($r = 0.47$, $p < 0.001$). 
+\end{abstract}
+
+\section{Introduction}
+
+Psychology has long asked why people in different countries describe love differently. Climato-economic theory explains that temperature can shape a place's culture \citep{VandeVliert2013}. A survey of 45 countries also found higher love scores in countries that have a higher average annual temperature \citep{Sorokowski2023}.
+
+This project aims to test if a country's temperature can predict the shape of its people's romantic relationships. Machine learning, a large and recent survey dataset \citep{Kowal2025} covering 117,293 participants from 175 countries, and temperature data at city level have been used in this work. The temperature data come from the Berkeley Earth dataset hosted on the Kaggle platform \citep{BerkeleyEarth2017}.
+
+\section{Model}
+
+The task is a supervised regression problem at the country level.
+
+\noindent\textbf{Data points:} Each data point represents one country. It uses survey responses from people raised there and temperature data from its cities.
+\textbf{Features:} Two continuous features are used, which are the average temperature of the coldest month and the hottest month. The temperature is measured in $^\circ$C and averaged across cities in each country.
+\textbf{Label:} The target is relative passion, which can be defined as:
+\begin{equation} \label{eqn:label}
+    y = \text{Passion} - \frac{\text{Intimacy} + \text{Commitment}}{2}.
+\end{equation}
+Here, Passion, Intimacy, and Commitment are country-level averages from the short Triangular Love Scale, measured from 1 to 5 \citep{Sternberg1997, Kowal2024}. Relative passion shows how strongly passion stands out compared with the other two dimensions.
+
+\section{Methods} \label{sec:methods}
+
+\noindent\textbf{Dataset and preprocessing.} The survey was limited to respondents who were currently in love and had all three love scores. Responses were averaged by country of upbringing, and countries with fewer than 30 respondents were removed, leaving 81 countries. For each city, monthly temperatures were averaged over 1991--2012. Country names were converted to ISO3 codes using the country\_converter package, and the two datasets were merged. Brunei and Kuwait had no matching city data, so the final dataset contained 79 countries.
+
+\noindent\textbf{Feature selection.} Country-wide averages can be distorted by large, sparsely populated areas. For example, Canada's coldest-month temperature was $-21.7\,^\circ$C country-wide but $-8.0\,^\circ$C across its cities. City-based values were therefore considered more representative of where people live.
+
+\noindent\textbf{Why a relative label.} The raw Intimacy, Passion, and Commitment scores moved together across countries, with correlations between 0.68 and 0.88. The new label therefore measures which part of love stands out, rather than how much love is reported overall. Relative passion correlates with hottest-month temperature at $r = 0.47$ ($p < 0.001$). The same method was applied to the 15 individual scale items, and eight relative items with $p < 0.05$ were kept as exploratory secondary labels.
+
+\noindent\textbf{Models.} Linear Regression: The hypothesis space consists of linear maps from the two temperature features to the label, $h(\mathbf{x}) = w_1 x_1 + w_2 x_2 + b$. Random Forest: Here hypothesis space consists of averages of 100 regression trees, each a piecewise-constant map. Each leaf contained at least five countries to reduce overfitting. No hyperparameters were tuned.
+
+\noindent\textbf{Loss function.} Both models use squared error loss, and performance is reported using mean squared error (MSE). $R^2$ is also reported as a scale-free measure of performance: $R^2 = 1 - \text{MSE}/\text{variance}$. An $R^2$ of zero means the model performs the same as simply predicting the mean.
+
+\noindent\textbf{Training, validation and test sets.} Sixteen countries (20\%) were randomly selected as the test set and kept separate. The remaining 63 countries were used for training and validation with 5-fold cross-validation. The 5-fold process was repeated 10 times with different splits.
+
+\noindent\textbf{Packages.} The analysis was written in Python using pandas for data handling, scikit-learn \citep{Pedregosa2011} for the models and cross-validation, country\_converter for country codes, and matplotlib and seaborn for the figures.
+
+\section{Numerical Examples}
+
+Table~\ref{tab:errors} shows the training and validation errors of both methods for the main label. The label variance in the training set is 0.025, which is the MSE that is found by always predicting the mean. Both models have lower errors than this, which suggests that temperature provides some useful information.
+
+\begin{table}[h]
+\centering
+\caption{Training and validation errors for relative passion (63 countries).}
+\label{tab:errors}
+\begin{tabular}{lccc}
+\hline
+Method & Training MSE & Validation MSE & Validation $R^2$ \\
+\hline
+Linear Regression & 0.0197 & 0.0223 & 0.09 \\
+Random Forest & 0.0125 & 0.0206 & 0.16 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+The Random Forest was then retrained using all 63 training countries and tested once on the 16 unseen countries. The test MSE was 0.0256. The test $R^2$ was $-0.32$. Figure~\ref{fig:results} shows the data and these test predictions.
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[height=5.9cm,trim=1140 500 7 34,clip]{fig_scatterplots_hottest_month_temp.png}\\(a)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[height=5.9cm,trim=1215 616 4 34,clip]{fig_test_predictions.png}\\(b)
+\end{minipage}
+\caption{(a) Relative passion against hottest-month temperature. (b) Test set predictions.}
+\label{fig:results}
+\end{figure}
+
+The same method was used for the secondary labels. Three relative items had positive $R^2$ values on both the validation and test sets, all using Linear Regression. These were: ``my relationship with my partner is very romantic'', ``I value my partner greatly in my life'', and ``there is something almost magical about my relationship''. However, these items were chosen because they were already correlated with temperature. For this reason, the results should be treated as exploratory.
+
+\section{Conclusions}
+
+People in warmer countries tended to describe love with more emphasis on passion ($r = 0.47$, $p < 0.001$). For the selected Random Forest, the test MSE was higher at 0.0256 and the training error was also much lower than its validation error, which suggests overfitting. Future work should use sub-national data to gain more data points, add GDP per capita to separate temperature from wealth, and use Huber loss to reduce the effect of outliers.
+
+Kaggle made the temperature data easy to find and download. In this project, the highest amount of effort has been put into matching its country names to the survey data. The installation of scikit-learn and pandas has been simple. The same cross validation code could be reused for both models and all labels.
+
+\bibliography{references}
+
+\end{document}
